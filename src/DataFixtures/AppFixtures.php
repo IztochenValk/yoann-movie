@@ -19,55 +19,61 @@ class AppFixtures extends Fixture
         $users = [];
         for ($i = 0; $i < 20; $i++) {
             $user = new User();
-            $user->setNameUser($faker->lastName())
-                ->setFirstNameUser($faker->firstName())
-                ->setEmailUser($faker->unique()->safeEmail())
-                ->setPasswordUser($faker->password(8, 20))
-                ->setCreatedAt(new \DateTimeImmutable());
+            $user->setNameUser($faker->lastName());
+            $user->setFirstNameUser($faker->firstName());
+            $user->setEmailUser($faker->unique()->safeEmail());
+            $user->setPasswordUser($faker->password(8, 20));
+            $user->setCreatedAt(new \DateTimeImmutable());
 
             $manager->persist($user);
-            $users[] = $user;
+            array_push($users, $user);
         }
 
         $categories = [];
         for ($i = 0; $i < 15; $i++) {
             $category = new Category();
             $category->setNameCat($faker->unique()->word());
+
             $manager->persist($category);
-            $categories[] = $category;
+            array_push($categories, $category);
         }
 
         $directors = [];
         for ($i = 0; $i < 10; $i++) {
             $director = new Director();
-            $director->setNameDirector($faker->lastName())
-                ->setFirstnameDirector($faker->firstName())
-                ->setDayOfBirth(\DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-70 years', '-30 years')))
-                ->setCountryDirector($faker->country());
+
+            $birth = $faker->dateTimeBetween('-70 years', '-30 years');
+
+            $director->setNameDirector($faker->lastName());
+            $director->setFirstnameDirector($faker->firstName());
+            $director->setDayOfBirth(new \DateTimeImmutable($birth->format('Y-m-d')));
+            $director->setCountryDirector($faker->country());
 
             $manager->persist($director);
-            $directors[] = $director;
+            array_push($directors, $director);
         }
 
         $movies = [];
         for ($i = 0; $i < 20; $i++) {
             $movie = new Movie();
-            $movie->setTitleMovie($faker->unique()->sentence(3)) // évite doublons
-                ->setSynopsisMovie($faker->sentence(10))
-                ->setCreatedAt(new \DateTimeImmutable());
+            $movie->setTitleMovie($faker->unique()->sentence(3));
+            $movie->setSynopsisMovie($faker->sentence(10));
+            $movie->setCreatedAt(new \DateTimeImmutable());
 
             $movie->setDirector($faker->randomElement($directors));
 
-            foreach ($faker->randomElements($categories, rand(0, 3)) as $cat) {
+            foreach ($faker->randomElements($categories, rand(1, 3)) as $cat) {
                 $movie->addCategory($cat);
             }
 
             $manager->persist($movie);
-            $movies[] = $movie;
+            array_push($movies, $movie);
         }
 
         foreach ($users as $user) {
-            $user->addMovies($faker->randomElements($movies, rand(0, 3)));
+            foreach ($faker->randomElements($movies, rand(1, 3)) as $movie) {
+                $user->addMovie($movie);
+            }
         }
 
         $manager->flush();
