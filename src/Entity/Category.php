@@ -18,7 +18,7 @@ class Category
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Groups(['category:read', 'movie:read', 'movie:detail'])]
+    #[Groups(['category:read', 'movie:read', 'movie:read'])]
     #[ORM\Column(length: 50)]
     private ?string $nameCat = null;
 

@@ -16,19 +16,19 @@ class Director
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Groups(['director:read', 'movie:read', 'movie:detail'])]
+    #[Groups(['director:read', 'movie:read', 'movie:read'])]
     #[ORM\Column(length: 50)]
     private ?string $nameDirector = null;
 
-    #[Groups(['director:read', 'movie:read', 'movie:detail'])]
+    #[Groups(['director:read', 'movie:read', 'movie:read'])]
     #[ORM\Column(length: 50)]
     private ?string $firstNameDirector = null;
 
-    #[Groups(['director:read', 'movie:read', 'movie:detail'])]
+    #[Groups(['director:read', 'movie:read', 'movie:read'])]
     #[ORM\Column]
     private ?\DateTimeImmutable $dayOfBirth = null;
 
-    #[Groups(['director:read', 'movie:read', 'movie:detail'])]
+    #[Groups(['director:read', 'movie:read', 'movie:read'])]
     #[ORM\Column(length: 50)]
     private ?string $countryDirector = null;
 

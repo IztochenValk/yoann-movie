@@ -19,26 +19,26 @@ class Movie
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Groups(['movie:read', 'movie:detail'])]
+    #[Groups(['movie:read', 'movie:read'])]
     #[ORM\Column(length: 50, unique: true)]
     private ?string $titleMovie = null;
 
-    #[Groups(['movie:read', 'movie:detail'])]
+    #[Groups(['movie:read', 'movie:read'])]
     #[ORM\Column(type: Types::TEXT)]
     private ?string $synopsisMovie = null;
 
-    #[Groups(['movie:read', 'movie:detail'])]
+    #[Groups(['movie:read', 'movie:read'])]
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
 
     /**
      * @var Collection<int, Category>
      */
-    #[Groups(['movie:read', 'movie:detail'])]
+    #[Groups(['movie:read', 'movie:read'])]
     #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'movies')]
     private Collection $categories;
 
-    #[Groups(['movie:read', 'movie:detail'])]
+    #[Groups(['movie:read', 'movie:read'])]
     #[ORM\ManyToOne(inversedBy: 'movies')]
     #[ORM\JoinColumn(nullable: true)]
     private ?Director $director = null;
@@ -46,7 +46,7 @@ class Movie
     /**
      * @var Collection<int, User>
      */
-    #[Groups(['movie:detail'])]
+    #[Groups(['movie:read'])]
     #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'movies')]
     private Collection $users;
 

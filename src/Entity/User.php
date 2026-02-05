@@ -18,15 +18,15 @@ class User
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Groups(['user:read', 'movie:detail'])]
+    #[Groups(['user:read', 'movie:read'])]
     #[ORM\Column(length: 50)]
     private string $nameUser;
 
-    #[Groups(['user:read', 'movie:detail'])]
+    #[Groups(['user:read', 'movie:read'])]
     #[ORM\Column(length: 50)]
     private string $firstNameUser;
 
-    #[Groups(['user:read', 'movie:detail'])]
+    #[Groups(['user:read', 'movie:read'])]
     #[ORM\Column(length: 180, unique: true)]
     private string $emailUser;
 
